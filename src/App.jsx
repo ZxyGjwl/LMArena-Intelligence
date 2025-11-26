@@ -362,6 +362,10 @@ const DetailModal = ({ title, data, onClose }) => {
 function App() {
   const [selectedBoard, setSelectedBoard] = useState(null);
   
+  // Environment Variables
+  const appTitle = import.meta.env.VITE_APP_TITLE || "Arena Intelligence";
+  const appDesc = import.meta.env.VITE_APP_DESCRIPTION || "Global AI Benchmark System";
+
   const categories = Object.keys(categoryConfig);
 
   return (
@@ -379,10 +383,10 @@ function App() {
             </div>
             <div>
               <div className="font-bold text-lg tracking-tight text-white leading-none flex items-center gap-2">
-                Arena <span className="text-cyber-primary font-extrabold">Intelligence</span>
+                {appTitle.split(' ')[0]} <span className="text-cyber-primary font-extrabold">{appTitle.split(' ').slice(1).join(' ')}</span>
               </div>
               <div className="text-[9px] text-gray-500 tracking-[0.2em] uppercase mt-1.5 font-semibold">
-                Global AI Benchmark System
+                {appDesc}
               </div>
             </div>
           </div>
